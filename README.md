@@ -3,7 +3,7 @@
 A small Python service that cleans a job feed and serves a fresher-only search API.
 All data in `data/jobs.json` is fictional.
 
-**Live URL:** _add your Render link here, or write "not deployed"_
+**Live URL:** [_add your Render link here, or write "not deployed"_](https://job-feed-o8mm.onrender.com/jobs?city=Pune&q=analyst)
 (Free tier: the first request after idle can take about a minute.)
 
 ## What it does
