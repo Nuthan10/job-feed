@@ -1,0 +1,8 @@
+# NOTES
+1. **What broke (3 bugs):** `min_years` took the *last* number, so "0-2 yrs" read as 2 and real freshers were dropped; `normalize_city` looked up aliases case-sensitively ("Bangalore" missed); `dedupe` compared raw case, so "DATA ANALYST"/"pune" never matched "Data Analyst"/"Pune".
+2. **What I changed:** `nums[0]` instead of `nums[-1]`; lower-case + collapse spaces before the alias lookup; `dedupe` now keys on normalized company, title, city AND the URL without tracking params. `tests/test_feed.py` untouched. Fresher feed: 132 before, 206 now.
+3. **Backend track:** `search(jobs, city, role_contains, fresher_only=True)` in `jobfeed/feed.py` and `GET /jobs?city=Pune&q=analyst` in `jobfeed/api.py` (FastAPI, plain JSON list, newest first). 14 tests of mine on top of the 3 given.
+4. **Found late:** my first dedupe followed the docstring (company+title+city). On the real data that merged 69 of 300 distinct posts and let a senior post hide a fresher twin (12 freshers lost; feed was 164). I only noticed after shipping, by auditing the output, not from the tests.
+5. **Threw away:** that first dedupe rule, and the 164 figure. Also dropped: a frontend (one track only).
+6. **Judgment call, could be wrong:** the docstring says "company + title + city". I added the URL because the given test is named "...tracking params" and the data has exactly 300 originals + 25 utm copies, which this rule recovers exactly. A hidden test written from the docstring alone could disagree. Reverting is one line in `dedupe`.
+7. **Not done:** not deployed. Contradictory data ("Senior Software Engineer" marked "Fresher") is trusted as given. `load()` is still relative to the working directory.
